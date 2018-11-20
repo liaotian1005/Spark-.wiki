@@ -17,3 +17,6 @@ spark作业特别大,shuffle file cannot find ,executor lost,task lost ,out of m
 可以考虑调节堆外内存,堆外内存大 性能提升.
 --conf spark.yarn.executor.memoryOverhead=2048
 通常2g
+executor 超时时长
+--conf spark.core.connection.ack.wait.timeout=300
+
