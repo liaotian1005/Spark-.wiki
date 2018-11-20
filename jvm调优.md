@@ -8,3 +8,12 @@ survive2满了 对象会通过jvm担保机制进入old区<br/>
 old: 经过young长时间稳定存活的对象不会经常回收 ,但是回收通过 full gc 极大降低性能<br/>
 
 spark中有60%用于对象缓存 40%用于jvm .优化之一是进行 大小重新分配<br/>
+
+executor堆外内存调优<br/>
+spark作业特别大,shuffle file cannot find ,executor lost,task lost ,out of memory<br/>
+可能executor堆外内存不够,导致溢出,然后可能导致后续的stage的task在运行的时候,可能要出一些exucutor中去拉去shuffle map output 文件
+,但是executor已经挂了,关联的block manager没有了,所以可能报 shuffle file cannot find ,executor lost,task lost
+,spark最后崩溃.
+可以考虑调节堆外内存,堆外内存大 性能提升.
+--conf spark.yarn.executor.memoryOverhead=2048
+通常2g
