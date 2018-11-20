@@ -1,0 +1,1 @@
+new SparkConf.set("spark.shuffle.consolidateFiles","true")
