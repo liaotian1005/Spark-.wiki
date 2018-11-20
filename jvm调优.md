@@ -33,7 +33,9 @@ executor 超时时长  gc引起的<br/>
       --queue root.default \ <br/>
       --conf spark.yarn.executor.memoryOverhe ad=2048 \ <br/>
       --conf spark.core.connection.ack.wait.timeout=300 \ <br/>
-     /usr/local/spark/spark.jar \
+     /usr/local/spark/spark.jar \  <br/>
+    { taskid}
+
 
 
 
