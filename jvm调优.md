@@ -13,10 +13,10 @@ executor堆外内存调优<br/>
 spark作业特别大,shuffle file cannot find ,executor lost,task lost ,out of memory<br/>
 可能executor堆外内存不够,导致溢出,然后可能导致后续的stage的task在运行的时候,可能要出一些exucutor中去拉去shuffle map output 文件
 ,但是executor已经挂了,关联的block manager没有了,所以可能报 shuffle file cannot find ,executor lost,task lost
-,spark最后崩溃.
-可以考虑调节堆外内存,堆外内存大 性能提升.
---conf spark.yarn.executor.memoryOverhead=2048
-通常2g
-executor 超时时长
---conf spark.core.connection.ack.wait.timeout=300
+,spark最后崩溃.<br/>
+可以考虑调节堆外内存,堆外内存大 性能提升.<br/>
+--conf spark.yarn.executor.memoryOverhead=2048<br/>
+通常2g<br/>
+executor 超时时长<br/>
+--conf spark.core.connection.ack.wait.timeout=300<br/>
 
