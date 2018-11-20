@@ -19,6 +19,23 @@ spark作业特别大,shuffle file cannot find ,executor lost,task lost ,out of m
 
 --conf spark.yarn.executor.memoryOverhead=2048<br/>
 通常2g<br/>
+
 executor 超时时长  gc引起的<br/>
 --conf spark.core.connection.ack.wait.timeout=300<br/>
+
+ /usr/local/spark/bin/spark-submit \
+      - class com.ibeifengsparkstudy.WordCount \
+      --num-executors 80 \
+      --driver-memory 6g \
+      --executor-memory 6g\
+      --executor-cores 3\ 
+      --master yarn-cluster \
+      --queue root.default \
+      --conf spark.yarn.executor.memoryOverhe ad=2048 \
+      --conf spark.core.connection.ack.wait.timeout=300 \
+     /usr/local/spark/spark.jar \
+
+
+
+
 
