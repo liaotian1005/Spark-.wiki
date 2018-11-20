@@ -15,8 +15,10 @@ spark作业特别大,shuffle file cannot find ,executor lost,task lost ,out of m
 ,但是executor已经挂了,关联的block manager没有了,所以可能报 shuffle file cannot find ,executor lost,task lost
 ,spark最后崩溃.<br/>
 可以考虑调节堆外内存,堆外内存大 性能提升.<br/>
+
+
 --conf spark.yarn.executor.memoryOverhead=2048<br/>
 通常2g<br/>
-executor 超时时长<br/>
+executor 超时时长  gc引起的<br/>
 --conf spark.core.connection.ack.wait.timeout=300<br/>
 
