@@ -29,10 +29,10 @@ executor 超时时长  gc引起的<br/>
       --driver-memory 6g \     (1-5) <br/>
       --executor-memory 6g\   (6-10)<br/>
       --executor-cores 3\ <br/>    
-      --master yarn-cluster \<br/>
-      --queue root.default \<br/>
-      --conf spark.yarn.executor.memoryOverhe ad=2048 \<br/>
-      --conf spark.core.connection.ack.wait.timeout=300 \<br/>
+      --master yarn-cluster \ <br/>
+      --queue root.default \ <br/>
+      --conf spark.yarn.executor.memoryOverhe ad=2048 \ <br/>
+      --conf spark.core.connection.ack.wait.timeout=300 \ <br/>
      /usr/local/spark/spark.jar \
 
 
