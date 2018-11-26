@@ -1,3 +1,6 @@
 底层数据都是通过blockmanager维护
 map端task首先通过自己的blockmanager写文件.并且向driver发送写的元数据,
 reducer端task访问driver获取数据位置,向指定blockmanager获取数据自己的数据.
+有时出现一种情况,比较普遍
+shuffle file not found,重新提交一遍stage就好了,可能由于内存不够,导致,可能执行gc , minnor gc (年轻代),full gc 老年代,
+发生了导致jvm线程全部停止,下个stage还没有停止.去拉数据导致gc,没有拉去到.就报错,下个stage又重新提交拉,第二次gc完了.
