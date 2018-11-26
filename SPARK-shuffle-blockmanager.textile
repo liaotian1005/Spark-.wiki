@@ -1,0 +1,3 @@
+底层数据都是通过blockmanager维护
+map端task首先通过自己的blockmanager写文件.并且向driver发送写的元数据,
+reducer端task访问driver获取数据位置,向指定blockmanager获取数据自己的数据.
