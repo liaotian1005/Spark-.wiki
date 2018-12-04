@@ -8,4 +8,4 @@ driver负责所有executor以及task,stage,shuffle结果的监控、调度,
 
 yarn-client只会使用在测试环境中,yarn-client可以在本地详细观察全面的log,解决些线上报错,观察,性能调优.
 
-实际生成都用yarn-cluster模式提交
+实际生成都用yarn-cluster模式提交,yarn集群某个机器启动 而不是本地机器运行driver
