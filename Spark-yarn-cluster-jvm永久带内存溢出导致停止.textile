@@ -1,0 +1,8 @@
+yarn cluster ,提交spark application,给resource manager , 
+resource manager向node manager,启动application master也就是driver,
+driver会向resource manger 申请对应的executor, 
+resouce manger 配分container(资源 ),
+driver拿到container找node manager,启动executor
+executor启动会找寻找driver注册.
+appcation master知道资源,执行job,拆分stage ,提交task,调度到executor执行.
+
