@@ -1,0 +1,13 @@
+数据倾斜到某一个task,
+
+有两种
+第一种 其他task 特别快 个别task很慢 但还是能完成
+
+第二种 一些task瞬间完成 某几个task oom 无法完成,
+
+
+首先根据log定义,
+1. 找到数据倾斜原因 ,在code中找,groupbykey ,countbykey ,reducerbykey join 等shuffle操作
+
+2.看log,log一般报错出现在那行代码,导致oom,或者看看执行到第几个stage.
+看到那个task stage特别慢, 定位到代码中,哪里发生数据倾斜,找找那个shuffle操作数据倾斜
